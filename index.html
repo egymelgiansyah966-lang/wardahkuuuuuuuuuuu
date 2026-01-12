@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maaf untuk Wardah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Sacramento&display=swap" rel="stylesheet">
+</head>
+
+<body style="
+  min-height:100vh;
+  margin:0;
+  background:linear-gradient(135deg,#ffd6e8,#ffeaf3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Poppins',sans-serif;
+  color:#6b2c4a;
+  overflow:hidden;
+">
+
+<!-- CARD -->
+<div style="
+  position:relative;
+  background:rgba(255,255,255,0.92);
+  width:90%;
+  max-width:420px;
+  padding:34px 28px; /* padding aman biar teks ga ketutup */
+  border-radius:24px;
+  box-shadow:0 20px 40px rgba(255,105,180,0.25);
+  text-align:center;
+  z-index:2;
+">
+
+  <h1 style="
+    font-family:'Sacramento',cursive;
+    font-size:42px;
+    color:#ff6fae;
+    margin-bottom:8px;
+  ">
+    Maaf ya, Wardah
+  </h1>
+
+  <div style="
+    font-size:13px;
+    color:#a05a7a;
+    margin-bottom:18px;
+  ">
+    dari Egi 🤍
+  </div>
+
+  <div id="text" style="
+    font-size:15px;
+    line-height:1.7;
+    min-height:200px;
+    white-space:pre-line;
+  "></div>
+
+  <span id="cursor" style="
+    display:inline-block;
+    width:2px;
+    height:18px;
+    background:#ff5c9d;
+    margin-left:4px;
+    animation:blink 1s infinite;
+  "></span>
+
+  <div id="loveContainer"></div>
+
+  <div style="
+    margin-top:18px;
+    font-size:13px;
+    color:#8b4c67;
+  ">
+    dengan tulus, ♥ Egi
+  </div>
+
+  <!-- FOTO MENEMPEL CARD -->
+  <img src="wardah.png" alt="Wardah" style="
+    position:absolute;
+    right:-35px;     /* keluar sedikit dari card */
+    bottom:-45px;    /* nutup pinggir card aja */
+    width:280px;     /* sedikit lebih besar */
+    z-index:3;
+    pointer-events:none;
+  ">
+
+</div>
+
+<style>
+@keyframes blink{
+  0%,50%{opacity:1;}
+  51%,100%{opacity:0;}
+}
+</style>
+
+<script>
+const textData = [
+  "egi tau Egi sering bikin wardah ",
+  { text: "kesel", pink: true },
+  ",\nsering juga bikin wardah ",
+  { text: "capek", pink: true },
+  ".\n\nKadang Egi terlalu ",
+  { text: "egois", pink: true },
+  ",\nterlalu keras,\ndan lupa kalau wardah juga butuh ",
+  { text: "dimengerti", pink: true },
+  ".\n\n",
+  { text: "Maaf", pink: true },
+  " kalau sikap dan kata-kata egi\nsering bikin wardah kesel.\n\negi sering buat ",
+  { text: "ulah", pink: true },
+  ",\nsering bikin emosi,\ndan ",
+  { text: "buat kecewa", pink: true },
+  ".\n\nTerima kasih karena masih ",
+  { text: "bertahan", pink: true },
+  ",\nmeski egi sering bikin wardah lelah."
+];
+
+const target=document.getElementById("text");
+const love=document.getElementById("loveContainer");
+const cursor=document.getElementById("cursor");
+
+let i=0,j=0,current="";
+const speed=40;
+
+function typeWriter(){
+  if(i<textData.length){
+    const part=textData[i];
+    if(typeof part==="string"){
+      if(j<part.length){
+        current+=part.charAt(j);
+        target.innerHTML=current;
+        j++;
+        setTimeout(typeWriter,speed);
+      }else{
+        j=0;i++;
+        setTimeout(typeWriter,speed);
+      }
+    }else{
+      current+=`<span style="color:#ff5c9d;font-weight:500;">${part.text}</span>`;
+      target.innerHTML=current;
+      i++;
+      setTimeout(typeWriter,speed);
+    }
+  }else{
+    cursor.style.display="none";
+    setTimeout(()=>{
+      love.innerHTML=`
+        <div style="
+          margin-top:22px;
+          font-family:'Sacramento',cursive;
+          font-size:36px;
+          color:#ff4f9a;
+        ">
+          I LOVE YOUUUUU<br>WARDAHHH 🤍
+        </div>`;
+    },600);
+  }
+}
+typeWriter();
+</script>
+
+</body>
+</html>
